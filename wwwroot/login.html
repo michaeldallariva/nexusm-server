@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NexusM</title>
+    <style>
+        :root {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-surface: #252525;
+            --bg-hover: #2a2a2a;
+            --accent: #4d8bf5;
+            --accent-hover: #6ba0ff;
+            --accent-dim: rgba(77,139,245,0.15);
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+            --text-muted: #cccccc;
+            --border: #333;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --green: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+        .login-wrapper {
+            width: 100%;
+            max-width: 860px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Logo */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .logo-icon img {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 8px 24px rgba(34,197,94,0.35));
+        }
+        .logo-section h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .logo-green {
+            color: #22c55e;
+        }
+        .logo-section p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* User Selection */
+        #user-selection {
+            display: none;
+        }
+        .who-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        #user-selection .who-heading h2 {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+        .np-open-btn {
+            display: none;
+            background: none;
+            border: 1px solid rgba(34,197,94,0.35);
+            border-radius: 8px;
+            padding: 5px 7px;
+            cursor: pointer;
+            color: var(--green);
+            line-height: 0;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .np-open-btn:hover {
+            background: rgba(34,197,94,0.1);
+            border-color: var(--green);
+        }
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+            justify-items: center;
+        }
+        .user-card {
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.15s;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            width: 100%;
+            max-width: 160px;
+        }
+        .user-card:hover {
+            transform: translateY(-4px);
+            background: var(--bg-surface);
+            border-color: var(--border);
+        }
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto 12px;
+            border: 3px solid transparent;
+            transition: border-color 0.2s;
+            overflow: hidden;
+            position: relative;
+        }
+        .user-card:hover .user-avatar {
+            border-color: var(--accent);
+        }
+        .user-avatar.admin {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        .user-avatar.child {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+        .user-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .user-role {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* PIN Entry */
+        #pin-entry {
+            display: none;
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+        }
+        #pin-entry h2 {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        #pin-user-display {
+            text-align: center;
+            color: var(--accent);
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .pin-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .pin-input:focus {
+            border-color: var(--accent);
+        }
+        /* Typed username (demo-mode admin sign-in, login.html?signin) */
+        .pin-input.username-input {
+            font-size: 18px;
+            letter-spacing: normal;
+        }
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+        }
+        .btn:active { transform: translateY(0); }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(77,139,245,0.3);
+        }
+        .btn-back {
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+        .btn-back:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+        .error-msg {
+            background: rgba(231,76,60,0.12);
+            border: 1px solid rgba(231,76,60,0.3);
+            color: #e74c3c;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+        }
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+        .spinner {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Viewing Hours Blocked */
+        #viewing-hours-block {
+            display: none;
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(231,76,60,0.4);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+        .vh-icon { font-size: 52px; margin-bottom: 12px; }
+        .vh-user {
+            color: var(--accent);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .vh-message {
+            font-size: 14px;
+            font-weight: 700;
+            color: #e74c3c;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+        .vh-times {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+
+        /* ── Numeric Keypad Overlay ── */
+        #numpad-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.72);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        #numpad-overlay.open {
+            display: flex;
+        }
+        #numpad-modal {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 34px 29px 24px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+            animation: npSlideIn 0.2s ease;
+        }
+        @keyframes npSlideIn {
+            from { opacity: 0; transform: scale(0.88) translateY(10px); }
+            to   { opacity: 1; transform: scale(1)    translateY(0); }
+        }
+
+        /* State: user selection inside numpad */
+        #np-state-users { display: none; }
+        #np-state-users h3 {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        .np-user-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+        .np-user-item {
+            cursor: pointer;
+            text-align: center;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            transition: background 0.15s, border-color 0.15s, transform 0.1s;
+            min-width: 84px;
+        }
+        .np-user-item:hover {
+            background: var(--bg-surface);
+            border-color: var(--border);
+            transform: translateY(-2px);
+        }
+        .np-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        .np-avatar.admin { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .np-avatar.child { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .np-user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* State: PIN entry inside numpad */
+        #np-state-pin { display: none; }
+        #np-who {
+            font-size: 19px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 22px;
+        }
+        #np-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .np-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.25);
+            transition: background 0.12s, border-color 0.12s, transform 0.1s;
+        }
+        .np-dot.filled {
+            background: var(--green);
+            border-color: var(--green);
+            transform: scale(1.15);
+        }
+        #np-error {
+            min-height: 38px;
+            font-size: 14px;
+            color: #e74c3c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Digit grid */
+        .np-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
+            margin-bottom: 16px;
+        }
+        .np-key {
+            height: 70px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 26px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.1s, transform 0.08s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .np-key:hover { background: var(--bg-hover); }
+        .np-key:active { transform: scale(0.93); background: rgba(255,255,255,0.08); }
+        .np-key-del {
+            font-size: 22px;
+            color: var(--text-muted);
+        }
+        .np-key-ok {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+        }
+        .np-key-ok:hover { background: #16a34a; border-color: #16a34a; }
+        .np-key-ok:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .np-back-link {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+        .np-back-link:hover { color: var(--text-primary); background: var(--bg-surface); }
+
+        .np-keep-signed-in {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .np-keep-signed-in input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .np-keep-signed-in span {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ─── NexusM intro splash ─── */
+        .nx-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .nx-intro[hidden] { display: none; }
+        .nx-intro.nx-intro-fade-out {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+        .nx-intro-logo-wrap {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nx-intro-logo {
+            width: 180px;
+            height: 180px;
+            border-radius: 38px;
+            object-fit: contain;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+            animation: nxIntroLogoIn 1s cubic-bezier(.2,.9,.3,1.2) both;
+        }
+        /* Fixed to NexusM's own green rather than --accent - the logo's colors never
+           change, so the ring shouldn't shift with a user's chosen accent theme either. */
+        .nx-intro-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--green);
+            border-right-color: var(--green);
+            animation: nxIntroSpin 1.6s linear infinite, nxIntroRingFade 0.5s ease 0.1s both;
+        }
+        @keyframes nxIntroLogoIn { 0% { opacity: 0; transform: scale(.5); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes nxIntroRingFade { 0% { opacity: 0; } 100% { opacity: 1; } }
+        @keyframes nxIntroSpin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <!-- ── NexusM intro (logo + spinning ring + music, ~6s) ──
+         Gated server-side by AppConfig.UI.ShowIntro (default on), read pre-auth via
+         /api/auth/session so it can decide before any login UI is shown. Purely a
+         startup flourish - LoginApp.init() keeps loading underneath it. -->
+    <div id="nx-intro" class="nx-intro" hidden>
+        <div class="nx-intro-logo-wrap">
+            <img src="/assets/nexusm_logo.svg" alt="" class="nx-intro-logo">
+            <div class="nx-intro-ring"></div>
+        </div>
+    </div>
+    <div class="bg-image" id="bg-image"></div>
+    <div class="bg-overlay"></div>
+    <div class="login-wrapper">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <img src="/icon-192.png" alt="NexusM">
+            </div>
+            <h1>Nexus<span class="logo-green">M</span></h1>
+            <p>Media Library Manager</p>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <div>Loading...</div>
+        </div>
+
+        <!-- User Selection -->
+        <div id="user-selection">
+            <div class="who-heading">
+                <h2>Who's jumping in?</h2>
+                <button id="np-open-btn" class="np-open-btn" title="Open number pad" onclick="LoginApp.npOpenSelect()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="18" rx="3"/>
+                        <line x1="8"  y1="8"  x2="8.01"  y2="8"/>
+                        <line x1="12" y1="8"  x2="12.01" y2="8"/>
+                        <line x1="16" y1="8"  x2="16.01" y2="8"/>
+                        <line x1="8"  y1="12" x2="8.01"  y2="12"/>
+                        <line x1="12" y1="12" x2="12.01" y2="12"/>
+                        <line x1="16" y1="12" x2="16.01" y2="12"/>
+                        <line x1="8"  y1="16" x2="12"    y2="16"/>
+                        <line x1="16" y1="16" x2="16.01" y2="16"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="user-grid" class="user-grid"></div>
+        </div>
+
+        <!-- PIN Entry (keyboard users / fallback) -->
+        <div id="pin-entry">
+            <h2>Enter PIN</h2>
+            <div id="pin-user-display"></div>
+            <div id="error-msg" class="error-msg"></div>
+            <form id="pin-form">
+                <input type="hidden" id="username" value="">
+                <div class="form-group" id="username-group" style="display:none">
+                    <label for="username-typed">Username</label>
+                    <input type="text" id="username-typed" class="pin-input username-input" autocomplete="username"
+                           autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64">
+                </div>
+                <div class="form-group">
+                    <label for="pin">PIN Code (6 digits)</label>
+                    <input type="password" id="pin" class="pin-input" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required autofocus autocomplete="current-password">
+                </div>
+                <label class="np-keep-signed-in">
+                    <input type="checkbox" id="pin-keep-signed-in" checked>
+                    <span>Keep me signed in</span>
+                </label>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="button" class="btn btn-back" id="btn-back">&#8592; Back to Users</button>
+            </form>
+        </div>
+
+        <!-- Viewing Hours Blocked -->
+        <div id="viewing-hours-block">
+            <div class="vh-icon">🕐</div>
+            <div id="vh-user-display" class="vh-user"></div>
+            <div id="vh-message" class="vh-message"></div>
+            <div id="vh-times" class="vh-times"></div>
+            <button type="button" class="btn btn-back" id="vh-btn-back">&#8592; Back to Users</button>
+        </div>
+    </div>
+
+    <!-- ── Numeric Keypad Overlay ── -->
+    <div id="numpad-overlay">
+        <div id="numpad-modal">
+
+            <!-- State A: pick a user -->
+            <div id="np-state-users">
+                <h3>Who's jumping in?</h3>
+                <div id="np-user-list" class="np-user-list"></div>
+                <button class="np-back-link" onclick="LoginApp.npClose()">✕ Cancel</button>
+            </div>
+
+            <!-- State B: enter PIN -->
+            <div id="np-state-pin">
+                <div id="np-who"></div>
+                <div id="np-dots">
+                    <span class="np-dot" id="np-d0"></span>
+                    <span class="np-dot" id="np-d1"></span>
+                    <span class="np-dot" id="np-d2"></span>
+                    <span class="np-dot" id="np-d3"></span>
+                    <span class="np-dot" id="np-d4"></span>
+                    <span class="np-dot" id="np-d5"></span>
+                </div>
+                <div id="np-error"></div>
+                <div class="np-grid">
+                    <button class="np-key" onclick="LoginApp.npPress('1')">1</button>
+                    <button class="np-key" onclick="LoginApp.npPress('2')">2</button>
+                    <button class="np-key" onclick="LoginApp.npPress('3')">3</button>
+                    <button class="np-key" onclick="LoginApp.npPress('4')">4</button>
+                    <button class="np-key" onclick="LoginApp.npPress('5')">5</button>
+                    <button class="np-key" onclick="LoginApp.npPress('6')">6</button>
+                    <button class="np-key" onclick="LoginApp.npPress('7')">7</button>
+                    <button class="np-key" onclick="LoginApp.npPress('8')">8</button>
+                    <button class="np-key" onclick="LoginApp.npPress('9')">9</button>
+                    <button class="np-key np-key-del" onclick="LoginApp.npDel()">⌫</button>
+                    <button class="np-key" onclick="LoginApp.npPress('0')">0</button>
+                    <button class="np-key np-key-ok" id="np-ok-btn" onclick="LoginApp.npOK()" disabled>OK</button>
+                </div>
+                <label class="np-keep-signed-in">
+                    <input type="checkbox" id="np-keep-signed-in" checked>
+                    <span>Keep me signed in</span>
+                </label>
+                <button class="np-back-link" id="np-back-link" onclick="LoginApp.npBack()">&#8592; Back</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const bgs = ['/images/bg-1.jpg', '/images/bg-2.jpg', '/images/bg-3.jpg', '/images/bg-4.jpg', '/images/bg-5.jpg'];
+            const bg = bgs[Math.floor(Math.random() * bgs.length)];
+            const delays = [200, 500, 1000];
+            function tryLoad(attempt) {
+                const img = new Image();
+                img.onload = () => { document.getElementById('bg-image').style.backgroundImage = "url('" + bg + "')"; };
+                img.onerror = () => {
+                    if (attempt < delays.length) setTimeout(() => tryLoad(attempt + 1), delays[attempt]);
+                };
+                img.src = bg;
+            }
+            tryLoad(0);
+        })();
+    </script>
+
+    <script>
+        const LoginApp = {
+            users: [],
+            selectedUser: null,
+            demoMode: false,
+            typedMode: false,     // demo mode ?signin: username is typed, not picked from a list
+            securityByPin: false,
+            lang: {},
+            _npPin: '',
+            _npFromSelect: false,  // true if numpad was opened from the icon (not a user avatar)
+
+            // ── Intro splash (logo + ring + music) ──
+            INTRO_AUDIO_SRC: '/assets/intro/intro.mp3',
+            INTRO_MS: 6000,              // total time the splash stays up
+            INTRO_FADE_START_MS: 5000,   // volume ramps from full to 0 across this last second
+
+            _runIntro() {
+                const el = document.getElementById('nx-intro');
+                if (!el) return;
+                el.hidden = false;
+
+                try {
+                    const audio = new Audio(this.INTRO_AUDIO_SRC);
+                    const vol = 0.8;
+                    audio.volume = vol;
+                    audio.play().catch(() => { /* autoplay blocked - the visual splash still runs regardless */ });
+                    const fadeMs = this.INTRO_MS - this.INTRO_FADE_START_MS;
+                    setTimeout(() => {
+                        const fadeStart = performance.now();
+                        const fadeStep = () => {
+                            const t = Math.min(1, (performance.now() - fadeStart) / fadeMs);
+                            audio.volume = vol * (1 - t);
+                            if (t < 1) requestAnimationFrame(fadeStep);
+                        };
+                        requestAnimationFrame(fadeStep);
+                    }, this.INTRO_FADE_START_MS);
+                    setTimeout(() => audio.pause(), this.INTRO_MS);
+                } catch (e) { /* missing/unsupported audio shouldn't block the splash */ }
+
+                setTimeout(() => {
+                    el.classList.add('nx-intro-fade-out');
+                    setTimeout(() => el.remove(), 650);
+                }, this.INTRO_MS);
+            },
+
+            t(key, vars = {}) {
+                let s = this.lang[key] || key;
+                for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+                return s;
+            },
+
+            // Resilient fetch: retries on network error or non-ok status (except 401/403,
+            // which are legitimate "not logged in" responses) so a request landing while
+            // the backend is still starting up self-heals instead of falling back to
+            // silent defaults. Mirrors the app.js config/info retry loop.
+            async _fetchRetry(url, options, attempts = 4, delays = [200, 500, 1000]) {
+                let res;
+                for (let i = 0; i < attempts; i++) {
+                    try {
+                        res = await fetch(url, options);
+                        if (res.ok || res.status === 401 || res.status === 403) return res;
+                    } catch (e) { /* network error, retry */ }
+                    if (i < attempts - 1) await new Promise(r => setTimeout(r, delays[Math.min(i, delays.length - 1)]));
+                }
+                return res;
+            },
+
+            async init() {
+                try {
+                    const res = await this._fetchRetry('/api/auth/session');
+                    if (res && res.ok) {
+                        const session = await res.json();
+                        if (session.authenticated) {
+                            window.location.href = '/';
+                            return;
+                        }
+                        if (!session.securityByPin) {
+                            window.location.href = '/';
+                            return;
+                        }
+                        this.securityByPin = true;
+                        this.demoMode = session.demoModeEnabled || false;
+
+                        // Plays while the rest of init() continues underneath - never
+                        // delays the real login UI. Defaults on (server config default).
+                        if (session.showIntro !== false) this._runIntro();
+
+                        try {
+                            const code = session.language || 'en';
+                            const lr = await this._fetchRetry(`/lang/${code}.json`);
+                            if (lr && lr.ok) this.lang = await lr.json();
+                        } catch (e) { /* fall back to key names */ }
+                    }
+                } catch (e) { /* continue to login with defaults */ }
+
+                await this.loadUsers();
+
+                // Demo mode: the server lists only the shared guest account (no real
+                // accounts are exposed to anonymous visitors). Visitors are signed straight
+                // into it; the admin opens login.html?signin to type a username + PIN.
+                const signin = new URLSearchParams(window.location.search).has('signin');
+                if (this.demoMode) {
+                    const guest = this.users.find(u => u.role === 'guest');
+                    if (guest && !signin) {
+                        await this.autoLoginGuest(guest.username);
+                        return;
+                    }
+                    document.getElementById('loading').style.display = 'none';
+                    this.bindEvents();
+                    this.showTypedSignin();
+                    return;
+                }
+
+                document.getElementById('loading').style.display = 'none';
+                this.bindEvents();
+
+                // Show keypad icon when PIN login is active
+                if (this.securityByPin) {
+                    document.getElementById('np-open-btn').style.display = 'inline-flex';
+                }
+
+                if (this.users.length === 0) {
+                    this.selectUser('admin', 'Admin');
+                } else if (this.users.length === 1) {
+                    this.selectUser(this.users[0].username, this.users[0].displayName || this.users[0].username);
+                } else {
+                    this.showUserSelection();
+                }
+            },
+
+            bindEvents() {
+                if (this._eventsBound) return;   // demo guest-entry retries can call this twice
+                this._eventsBound = true;
+                document.getElementById('pin-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitLogin();
+                });
+                document.getElementById('btn-back').addEventListener('click', () => {
+                    if (this.typedMode) {
+                        const guest = this.users.find(u => u.role === 'guest');
+                        if (guest) this.autoLoginGuest(guest.username);
+                        return;
+                    }
+                    this.showUserSelection();
+                });
+                document.getElementById('vh-btn-back').addEventListener('click', () => this.showUserSelection());
+                document.getElementById('pin').addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+
+                // Close numpad on overlay background click
+                document.getElementById('numpad-overlay').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('numpad-overlay')) this.npClose();
+                });
+
+                // Physical keyboard support while numpad is open
+                document.addEventListener('keydown', (e) => {
+                    const overlay = document.getElementById('numpad-overlay');
+                    if (!overlay.classList.contains('open')) return;
+                    const pinState = document.getElementById('np-state-pin').style.display !== 'none';
+                    if (!pinState) return;
+                    if (e.key >= '0' && e.key <= '9') { e.preventDefault(); this.npPress(e.key); }
+                    else if (e.key === 'Backspace')   { e.preventDefault(); this.npDel(); }
+                    else if (e.key === 'Enter')        { e.preventDefault(); this.npOK(); }
+                    else if (e.key === 'Escape')       { e.preventDefault(); this.npBack(); }
+                });
+            },
+
+            async loadUsers() {
+                try {
+                    const res = await this._fetchRetry('/api/auth/users/public');
+                    if (!res || !res.ok) throw new Error('Failed to load users');
+                    this.users = await res.json();
+                } catch (e) {
+                    this.users = [];
+                }
+            },
+
+            async autoLoginGuest(username) {
+                try {
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, pin: '' })
+                    });
+                    if (res.ok) { window.location.href = '/'; return; }
+                } catch (e) { /* fall through */ }
+                document.getElementById('loading').style.display = 'none';
+                this.bindEvents();
+                if (this.demoMode) this.showTypedSignin();
+                else this.showUserSelection();
+            },
+
+            // Demo mode sign-in for accounts that are NOT listed (the admin): typed username
+            // + PIN in the classic form. The secondary button enters as the demo guest.
+            showTypedSignin() {
+                this.typedMode = true;
+                const guest = this.users.find(u => u.role === 'guest');
+                document.getElementById('user-selection').style.display = 'none';
+                document.getElementById('viewing-hours-block').style.display = 'none';
+                document.getElementById('pin-entry').style.display = 'block';
+                document.getElementById('username-group').style.display = 'block';
+                document.getElementById('pin-user-display').textContent = '';
+                document.getElementById('pin').value = '';
+                const back = document.getElementById('btn-back');
+                back.textContent = 'Enter as guest';
+                back.style.display = guest ? 'block' : 'none';
+                this.clearError();
+                document.getElementById('username-typed').focus();
+            },
+
+            showUserSelection() {
+                const grid = document.getElementById('user-grid');
+                grid.innerHTML = this.users.map(u => {
+                    const displayName = u.displayName || u.username;
+                    const initial = displayName.charAt(0).toUpperCase();
+                    const avatarClass = u.role === 'admin' ? 'admin' : u.role === 'child' ? 'child' : '';
+                    const picImg = u.hasPicture
+                        ? `<img src="/api/auth/users/${encodeURIComponent(u.username)}/profile-picture"
+                               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+                               onerror="this.remove()">`
+                        : '';
+                    return `<div class="user-card" data-u="${this.esc(u.username)}" data-d="${this.esc(displayName)}" onclick="LoginApp.selectUser(this.dataset.u, this.dataset.d)">
+                        <div class="user-avatar ${avatarClass}">${this.esc(initial)}${picImg}</div>
+                        <div class="user-name">${this.esc(displayName)}</div>
+                        <div class="user-role">${this.esc(u.role)}</div>
+                    </div>`;
+                }).join('');
+
+                document.getElementById('user-selection').style.display = 'block';
+                document.getElementById('pin-entry').style.display = 'none';
+                document.getElementById('viewing-hours-block').style.display = 'none';
+                this.clearError();
+                this.npClose();
+            },
+
+            selectUser(username, displayName) {
+                const user = this.users.find(u => u.username === username);
+
+                if (user && user.role === 'child' && user.viewingHoursEnabled) {
+                    const now = new Date();
+                    const cur = now.getHours() * 60 + now.getMinutes();
+                    const [sh, sm] = (user.viewingHoursStart || '08:00').split(':').map(Number);
+                    const [eh, em] = (user.viewingHoursEnd   || '22:00').split(':').map(Number);
+                    const start = sh * 60 + sm;
+                    const end   = eh * 60 + em;
+                    const inWindow = start <= end
+                        ? cur >= start && cur <= end
+                        : cur >= start || cur <= end;
+
+                    if (!inWindow) {
+                        this.showViewingHoursBlock(displayName, user.viewingHoursStart, user.viewingHoursEnd);
+                        return;
+                    }
+                }
+
+                // When PIN mode is active, open the numeric keypad instead of the text form
+                if (this.securityByPin) {
+                    this.npOpenForUser(username, displayName);
+                    return;
+                }
+
+                this.selectedUser = username;
+                document.getElementById('username').value = username;
+                document.getElementById('pin-user-display').textContent = displayName;
+                document.getElementById('user-selection').style.display = 'none';
+                document.getElementById('pin-entry').style.display = 'block';
+                document.getElementById('viewing-hours-block').style.display = 'none';
+                document.getElementById('pin').value = '';
+                document.getElementById('pin').focus();
+                this.clearError();
+                document.getElementById('btn-back').style.display = this.users.length > 1 ? 'block' : 'none';
+            },
+
+            showViewingHoursBlock(displayName, start, end) {
+                document.getElementById('user-selection').style.display = 'none';
+                document.getElementById('pin-entry').style.display = 'none';
+                document.getElementById('vh-user-display').textContent = displayName;
+                document.getElementById('vh-message').textContent = this.t('login.viewingHoursMessage');
+                document.getElementById('vh-times').textContent = `${start} – ${end}`;
+                document.getElementById('viewing-hours-block').style.display = 'block';
+                document.getElementById('vh-btn-back').style.display = this.users.length > 1 ? 'block' : 'none';
+            },
+
+            async submitLogin() {
+                const username = this.typedMode
+                    ? document.getElementById('username-typed').value.trim()
+                    : document.getElementById('username').value;
+                if (this.typedMode && !username) {
+                    this.showError('Please enter your username');
+                    return;
+                }
+                const pin = document.getElementById('pin').value;
+                if (!pin || pin.length !== 6) {
+                    this.showError('PIN must be exactly 6 digits');
+                    return;
+                }
+                try {
+                    const keepSignedIn = document.getElementById('pin-keep-signed-in').checked;
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, pin, keepSignedIn })
+                    });
+                    const data = await res.json();
+                    if (res.ok) {
+                        window.location.href = '/';
+                    } else {
+                        this.showError(data.error || 'Login failed');
+                        document.getElementById('pin').value = '';
+                        document.getElementById('pin').focus();
+                    }
+                } catch (e) {
+                    this.showError('Connection error. Please try again.');
+                }
+            },
+
+            showError(msg) {
+                const el = document.getElementById('error-msg');
+                el.textContent = msg;
+                el.style.display = '';
+            },
+
+            clearError() {
+                document.getElementById('error-msg').style.display = 'none';
+            },
+
+            // ── Numeric Keypad ──
+
+            // Open keypad in user-selection state (triggered by keyboard icon)
+            npOpenSelect() {
+                this._npFromSelect = true;
+                this._npPin = '';
+
+                // Build mini user list
+                const list = document.getElementById('np-user-list');
+                list.innerHTML = this.users.map(u => {
+                    const displayName = u.displayName || u.username;
+                    const initial = displayName.charAt(0).toUpperCase();
+                    const avatarClass = u.role === 'admin' ? 'admin' : u.role === 'child' ? 'child' : '';
+                    const picImg = u.hasPicture
+                        ? `<img src="/api/auth/users/${encodeURIComponent(u.username)}/profile-picture"
+                               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%"
+                               onerror="this.remove()">`
+                        : '';
+                    return `<div class="np-user-item" data-u="${this.esc(u.username)}" data-d="${this.esc(displayName)}" onclick="LoginApp.npSelectUser(this.dataset.u, this.dataset.d)">
+                        <div class="np-avatar ${avatarClass}">${this.esc(initial)}${picImg}</div>
+                        <div class="np-user-name">${this.esc(displayName)}</div>
+                    </div>`;
+                }).join('');
+
+                document.getElementById('np-state-users').style.display = 'block';
+                document.getElementById('np-state-pin').style.display = 'none';
+                document.getElementById('numpad-overlay').classList.add('open');
+            },
+
+            // Called when user picks avatar from within the numpad user selector
+            npSelectUser(username, displayName) {
+                const user = this.users.find(u => u.username === username);
+                if (user && user.role === 'child' && user.viewingHoursEnabled) {
+                    const now = new Date();
+                    const cur = now.getHours() * 60 + now.getMinutes();
+                    const [sh, sm] = (user.viewingHoursStart || '08:00').split(':').map(Number);
+                    const [eh, em] = (user.viewingHoursEnd   || '22:00').split(':').map(Number);
+                    const start = sh * 60 + sm;
+                    const end   = eh * 60 + em;
+                    const inWindow = start <= end
+                        ? cur >= start && cur <= end
+                        : cur >= start || cur <= end;
+                    if (!inWindow) {
+                        this.npClose();
+                        this.showViewingHoursBlock(displayName, user.viewingHoursStart, user.viewingHoursEnd);
+                        return;
+                    }
+                }
+                this.npOpenForUser(username, displayName);
+            },
+
+            // Open keypad in PIN-entry state for a specific user
+            npOpenForUser(username, displayName) {
+                this.selectedUser = username;
+                this._npPin = '';
+                document.getElementById('np-who').textContent = displayName;
+                document.getElementById('np-error').textContent = '';
+                document.getElementById('np-back-link').style.display = this.users.length > 1 ? '' : 'none';
+                this._npUpdateDots();
+
+                document.getElementById('np-state-users').style.display = 'none';
+                document.getElementById('np-state-pin').style.display = 'block';
+                document.getElementById('numpad-overlay').classList.add('open');
+            },
+
+            npBack() {
+                if (this.users.length <= 1) {
+                    this.npClose();
+                    return;
+                }
+                if (this._npFromSelect) {
+                    // Return to numpad user selector
+                    this._npPin = '';
+                    document.getElementById('np-state-users').style.display = 'block';
+                    document.getElementById('np-state-pin').style.display = 'none';
+                } else {
+                    // Return to main user selection screen
+                    this.npClose();
+                }
+            },
+
+            npClose() {
+                document.getElementById('numpad-overlay').classList.remove('open');
+                this._npPin = '';
+                this._npFromSelect = false;
+            },
+
+            npPress(digit) {
+                if (this._npPin.length >= 6) return;
+                this._npPin += digit;
+                document.getElementById('np-error').textContent = '';
+                this._npUpdateDots();
+            },
+
+            npDel() {
+                this._npPin = this._npPin.slice(0, -1);
+                document.getElementById('np-error').textContent = '';
+                this._npUpdateDots();
+            },
+
+            _npUpdateDots() {
+                for (let i = 0; i < 6; i++) {
+                    document.getElementById(`np-d${i}`).classList.toggle('filled', i < this._npPin.length);
+                }
+                document.getElementById('np-ok-btn').disabled = this._npPin.length !== 6;
+            },
+
+            async npOK() {
+                if (this._npPin.length !== 6) return;
+                const okBtn = document.getElementById('np-ok-btn');
+                okBtn.disabled = true;
+                okBtn.textContent = '…';
+
+                try {
+                    const keepSignedIn = document.getElementById('np-keep-signed-in').checked;
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username: this.selectedUser, pin: this._npPin, keepSignedIn })
+                    });
+                    const data = await res.json();
+                    if (res.ok) {
+                        window.location.href = '/';
+                    } else {
+                        document.getElementById('np-error').textContent = data.error || 'Incorrect PIN';
+                        this._npPin = '';
+                        this._npUpdateDots();
+                        okBtn.textContent = 'OK';
+                        // Shake animation
+                        const modal = document.getElementById('numpad-modal');
+                        modal.style.animation = 'none';
+                        modal.offsetWidth; // reflow
+                        modal.style.animation = 'npShake 0.35s ease';
+                    }
+                } catch (e) {
+                    document.getElementById('np-error').textContent = 'Connection error. Please try again.';
+                    this._npPin = '';
+                    this._npUpdateDots();
+                    okBtn.textContent = 'OK';
+                }
+            },
+
+            // Escapes quotes too: values land inside onclick="...('${esc}')" and other
+            // attributes, where an unescaped quote could break out (see app.js esc()).
+            esc(str) {
+                if (!str) return '';
+                const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+                return String(str).replace(/[&<>"']/g, c => map[c]);
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => LoginApp.init());
+    </script>
+
+    <style>
+        @keyframes npShake {
+            0%,100% { transform: translateX(0); }
+            20%      { transform: translateX(-8px); }
+            40%      { transform: translateX(8px); }
+            60%      { transform: translateX(-5px); }
+            80%      { transform: translateX(5px); }
+        }
+    </style>
+</body>
+</html>
