@@ -4,6 +4,8 @@
 
 No cloud dependency. No subscription. No account required.
 
+<img width="1920" height="1314" alt="NexusM_Overview" src="https://github.com/user-attachments/assets/a532eed7-4b5d-4626-8def-c67137596c63" />
+
 ---
 
 ## Overview
@@ -221,35 +223,9 @@ See [LICENSE](LICENSE) for full terms.
 NexusM uses open-source libraries under their respective licenses (MIT, Apache-2.0, LGPL-2.1, BSD-2-Clause, Unlicense). See [LICENSE](LICENSE) for the complete list.
 
 ---
-<img width="1374" height="1339" alt="Image" src="https://github.com/user-attachments/assets/5b7ea842-0913-4f2b-bf8c-10450f69c2c0" />
 
-<img width="1882" height="968" alt="Image" src="https://github.com/user-attachments/assets/f99138f3-dda2-4e84-ba03-62c8addcc945" />
+<img width="1280" height="800" alt="624760625-6945ca1f-7731-4f5d-8373-bbae4ed9fb06" src="https://github.com/user-attachments/assets/d0669e05-8875-437a-9578-377c552d56e5" />
+<img width="2392" height="1282" alt="643092736-97681e66-7421-4490-8e9d-510e6027014b" src="https://github.com/user-attachments/assets/73e3735b-fe9f-4b04-84bc-c1cb6975f675" />
+<img width="1877" height="1031" alt="595349640-d9a22d4d-7681-4d85-86ee-b55744bc6c2b" src="https://github.com/user-attachments/assets/9f006ad3-b481-4b97-a184-6a6bce27a569" />
 
-<img width="2544" height="1334" alt="Image" src="https://github.com/user-attachments/assets/17953707-40d7-4541-96d8-b7461b3739b7" />
-
-<img width="2392" height="1282" alt="Image" src="https://github.com/user-attachments/assets/97681e66-7421-4490-8e9d-510e6027014b" />
-
-<img width="2553" height="1380" alt="Image" src="https://github.com/user-attachments/assets/55c61680-357d-4790-aa67-d3a9ed3062b6" />
-
-<img width="1907" height="1346" alt="Image" src="https://github.com/user-attachments/assets/7d369840-022f-4a0a-ae17-27800836af8a" />
-
-<img width="2535" height="1339" alt="Image" src="https://github.com/user-attachments/assets/5a845c93-f221-4853-9c1f-96788755144b" />
-
-<img width="1877" height="1031" alt="Image" src="https://github.com/user-attachments/assets/d9a22d4d-7681-4d85-86ee-b55744bc6c2b" />
-
-<img width="1877" height="1024" alt="Image" src="https://github.com/user-attachments/assets/304a6148-7648-4115-aa30-9ba5727365c1" />
-
-<img width="2500" height="1367" alt="Image" src="https://github.com/user-attachments/assets/32f94ee8-e281-425a-9c76-70504c0cdb83" />
-
-<img width="1655" height="693" alt="Image" src="https://github.com/user-attachments/assets/991bd589-c5de-4801-a0ce-c99425f65993" />
-
-<img width="1877" height="1386" alt="Image" src="https://github.com/user-attachments/assets/3617d976-121b-494b-aa50-daab4c7976e3" />
-
-<img width="2506" height="1331" alt="Image" src="https://github.com/user-attachments/assets/e17367ac-7046-406b-a357-e0fc9aa65d73" />
-
----
-Android client / Google TV
-
-<img width="1280" height="800" alt="Image" src="https://github.com/user-attachments/assets/3776b2b9-0044-4e39-8f4d-2414af6625b9" />
-<img width="1280" height="800" alt="Image" src="https://github.com/user-attachments/assets/6945ca1f-7731-4f5d-8373-bbae4ed9fb06" />
 
