@@ -4,7 +4,7 @@
 
 No cloud dependency. No subscription. No account required.
 
-<img width="1920" height="1314" alt="NexusM_Overview" src="https://github.com/user-attachments/assets/a532eed7-4b5d-4626-8def-c67137596c63" />
+<img width="2559" height="1340" alt="Screenshot 2026-12-05 164655" src="https://github.com/user-attachments/assets/a863fc98-3567-4d0e-a244-6f15f32e08c7" />
 
 ---
 
