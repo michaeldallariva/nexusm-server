@@ -224,7 +224,7 @@ NexusM uses open-source libraries under their respective licenses (MIT, Apache-2
 
 ---
 <img width="2559" height="1340" alt="image" src="https://github.com/user-attachments/assets/33868efc-c516-434c-9342-3e148c096ec5" />
-<img width="2559" height="1343" alt="image" src="https://github.com/user-attachments/assets/19ac66d2-457b-4db2-9c06-35aff336743e" />
+<img width="2553" height="1042" alt="image" src="https://github.com/user-attachments/assets/663c8903-7345-4051-a3e8-b7f67174b10f" />
 <img width="1280" height="800" alt="624760625-6945ca1f-7731-4f5d-8373-bbae4ed9fb06" src="https://github.com/user-attachments/assets/d0669e05-8875-437a-9578-377c552d56e5" />
 <img width="2392" height="1282" alt="643092736-97681e66-7421-4490-8e9d-510e6027014b" src="https://github.com/user-attachments/assets/73e3735b-fe9f-4b04-84bc-c1cb6975f675" />
 <img width="1877" height="1031" alt="595349640-d9a22d4d-7681-4d85-86ee-b55744bc6c2b" src="https://github.com/user-attachments/assets/9f006ad3-b481-4b97-a184-6a6bce27a569" />
