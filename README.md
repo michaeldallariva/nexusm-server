@@ -4,7 +4,7 @@
 
 No cloud dependency. No subscription. No account required.
 
-<img width="2559" height="1340" alt="Screenshot 2026-12-05 164655" src="https://github.com/user-attachments/assets/a863fc98-3567-4d0e-a244-6f15f32e08c7" />
+<img width="2087" height="1383" alt="image" src="https://github.com/user-attachments/assets/4c2182a7-60f3-409f-a05e-b1d919558a75" />
 
 ---
 
